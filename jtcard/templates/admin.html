@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JTCard Platform</title>
+    <meta name="description" content="Admin dashboard for managing JTCard platform users and content.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin.css') }}" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="admin-nav-container">
+            <div class="admin-logo">
+                <a href="/admin">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>JTCard Admin</span>
+                </a>
+            </div>
+            <div class="admin-nav-menu">
+                <a href="/admin" class="admin-nav-link active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="/admin/users" class="admin-nav-link">
+                    <i class="fas fa-users"></i>
+                    Users
+                </a>
+                <a href="/admin/cards" class="admin-nav-link">
+                    <i class="fas fa-id-card"></i>
+                    Cards
+                </a>
+                <a href="/admin/analytics" class="admin-nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    Analytics
+                </a>
+                <a href="/admin/content" class="admin-nav-link">
+                    <i class="fas fa-edit"></i>
+                    Content
+                </a>
+                <a href="/admin/settings" class="admin-nav-link">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </div>
+            <div class="admin-user-menu">
+                <div class="admin-user-dropdown">
+                    <button class="admin-user-button">
+                        <div class="admin-user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="admin-user-name">Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="admin-dropdown-menu">
+                        <a href="/admin/profile" class="admin-dropdown-item">
+                            <i class="fas fa-user-circle"></i>
+                            Profile
+                        </a>
+                        <a href="/admin/security" class="admin-dropdown-item">
+                            <i class="fas fa-lock"></i>
+                            Security
+                        </a>
+                        <div class="admin-dropdown-divider"></div>
+                        <a href="/" class="admin-dropdown-item">
+                            <i class="fas fa-globe"></i>
+                            View Site
+                        </a>
+                        <a href="/logout" class="admin-dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Main Content -->
+    <main class="admin-main">
+        <!-- Dashboard Header -->
+        <div class="admin-header">
+            <div class="admin-header-content">
+                <h1>Dashboard Overview</h1>
+                <p>Monitor and manage your JTCard platform</p>
+            </div>
+            <div class="admin-header-actions">
+                <button class="btn btn-outline">
+                    <i class="fas fa-download"></i>
+                    Export Data
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add User
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="admin-stat-content">
+                    <div class="admin-stat-number">25,847</div>
+                    <div class="admin-stat-label">Total Users</div>
+                    <div class="admin-stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +12.5% from last month
+                    </div>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="admin-stat-content">
+                    <div class="admin-stat-number">52,394</div>
+                    <div class="admin-stat-label">Digital Cards</div>
+                    <div class="admin-stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +8.3% from last month
+                    </div>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="admin-stat-content">
+                    <div class="admin-stat-number">1.2M</div>
+                    <div class="admin-stat-label">Total Views</div>
+                    <div class="admin-stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +15.7% from last month
+                    </div>
+                </div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="admin-stat-content">
+                    <div class="admin-stat-number">$48,392</div>
+                    <div class="admin-stat-label">Revenue</div>
+                    <div class="admin-stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +22.1% from last month
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Tables Row -->
+        <div class="admin-content-grid">
+            <!-- User Growth Chart -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3>User Growth</h3>
+                    <div class="admin-card-actions">
+                        <select class="admin-select">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-card-content">
+                    <div class="chart-container">
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3>Recent Activity</h3>
+                    <a href="/admin/activity" class="admin-link">View All</a>
+                </div>
+                <div class="admin-card-content">
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">New user registered</div>
+                                <div class="activity-meta">john.doe@example.com • 2 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Digital card created</div>
+                                <div class="activity-meta">Sarah Johnson • 5 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-share"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Card shared via QR code</div>
+                                <div class="activity-meta">Michael Chen • 8 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Premium subscription purchased</div>
+                                <div class="activity-meta">Emily Rodriguez • 12 minutes ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3>Recent Users</h3>
+                <div class="admin-card-actions">
+                    <div class="admin-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search users...">
+                    </div>
+                    <button class="btn btn-outline btn-sm">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+            </div>
+            <div class="admin-card-content">
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Plan</th>
+                                <th>Cards</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">JD</div>
+                                        <div class="user-details">
+                                            <div class="user-name">John Doe</div>
+                                            <div class="user-role">Premium User</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>john.doe@example.com</td>
+                                <td><span class="badge badge-premium">Premium</span></td>
+                                <td>3</td>
+                                <td>Jan 15, 2025</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">SJ</div>
+                                        <div class="user-details">
+                                            <div class="user-name">Sarah Johnson</div>
+                                            <div class="user-role">Free User</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>sarah.j@example.com</td>
+                                <td><span class="badge badge-free">Free</span></td>
+                                <td>1</td>
+                                <td>Jan 12, 2025</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">MC</div>
+                                        <div class="user-details">
+                                            <div class="user-name">Michael Chen</div>
+                                            <div class="user-role">Business User</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>m.chen@company.com</td>
+                                <td><span class="badge badge-business">Business</span></td>
+                                <td>5</td>
+                                <td>Jan 10, 2025</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="admin-pagination">
+                    <button class="btn btn-outline btn-sm">Previous</button>
+                    <span class="pagination-info">Showing 1-10 of 25,847</span>
+                    <button class="btn btn-outline btn-sm">Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
